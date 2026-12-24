@@ -35,11 +35,12 @@ members. Personal preferences and machine-specific setup go in your own
   PR, and leave the merge to a maintainer. Release tags (`v*`) are
   maintainer-only too.
 - **Secrets** never go in the repo or an issue.
-- **File length:** these are guidelines, not hard limits. Under 400 lines is
-  preferred. 400 to 600 lines is acceptable. At 600 to 800 lines, evaluate the
-  file's responsibility boundaries. Over 800 lines needs a written
-  justification in the pull request, or a refactor. Do not split a cohesive
-  implementation only to meet a line count.
+- **File length:** 400 lines per file is preferred and 500 is a hard limit. The
+  review gate blocks a PR that adds a file over 500 lines, or makes a file longer
+  when the result is over 500 lines. Move code into helper files; there is no
+  justification line. A file already over 500 that the PR does not grow is
+  reported as debt and does not block. Fixtures, snapshots, vendored code and
+  generated code are exempt.
 - **Pull request size:** a pull request whose diff is over 250,000 characters
   is split into multiple pull requests.
 - **Style:** plain commits and PRs written for people, saying what changed and
